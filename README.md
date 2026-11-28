@@ -86,7 +86,7 @@ Benchmark gốc chấm bằng khớp từ khóa nên thiên vị BM25. Nhóm t�
 
 ## Kết quả
 
-Trên `team_docs_final`, 24 câu, `unjudged@10 = 0` ở mọi cấu hình:
+Trên `team_docs_final`, 24 câu, `unjudged@10 = 0` ở mọi cấu hình. Số đo ngày 26/11/2026, trước bản sửa Phần 4 `e18b1ff` (chọn đúng kỳ báo cáo và cột bảng). Bản sửa này đổi cách trích câu trả lời, nên số của `rerank` và `hybrid_plus` có thể lệch nhẹ nếu chạy lại:
 
 | Cấu hình | MRR | NDCG@10 | company@5 | dup@5 |
 |---|---|---|---|---|
@@ -115,10 +115,12 @@ Nhận xét chính:
 - Bộ câu hỏi chỉ hỏi 3 công ty mới. 10 công ty gốc chỉ được đo bằng benchmark của tác giả.
 - Chỉ những đoạn mà các cấu hình hiện có tìm ra mới được chấm. Phương pháp mới có thể tìm ra đoạn chưa ai chấm.
 - Hạn chế của chia đoạn (nhãn mục sai, đơn vị "unknown unit", đọc nhầm cột bảng): xem [docs/team/Hanchepart1.md](docs/team/Hanchepart1.md).
+- Một số bảng có tiêu đề "(In millions, except per share amounts)" bị gắn nhầm đơn vị "USD per share" cho cả dòng doanh thu. Ví dụ "Microsoft total revenue FY2024": Phần 4 từ chối trả lời vì đơn vị không khớp, thay vì trả số sai.
 
 ## Thư mục của nhóm
 
 - `scripts/team/`: `evaluate.py` (đo), `bootstrap.py` (khoảng tin cậy khi so hai cấu hình), `pool.py` (tạo danh sách cần chấm), `agreement.py` (kappa và gộp nhãn), `check_dense.py` (kiểm tra vector Dense)
 - `evaluation/team/`: câu hỏi, `labels.csv` (603 nhãn), `results/` (kết quả từng lần chạy, xem `results/README.md`; kết quả cũ trên dữ liệu lỗi nằm ở `results/archive/`)
 - `src/hybrid_search/retrieval/smart_hybrid.py`: Phần 3
+- `src/hybrid_search/retrieval/table_evidence.py`: Phần 4, kiểm tra chỉ tiêu, kỳ và đơn vị trước khi trả số
 - `docs/team/`: quy trình làm việc, quy tắc gán nhãn, báo cáo từng phần

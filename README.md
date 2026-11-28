@@ -31,7 +31,11 @@ pip install -e ".[dev]"
 
 ### Nạp bộ dữ liệu cuối
 
-Tính lại vector cho 14.022 chunk trên CPU mất nhiều giờ, nên nhóm dùng chung một bản đã index sẵn: `team13-final.zip` (gồm `qdrant_storage/` và `data/processed/`). Giải nén vào thư mục repo rồi chép `qdrant_storage` vào một Docker volume:
+Tính lại vector cho 14.022 chunk trên CPU mất nhiều giờ, nên nhóm dùng chung một bản đã index sẵn: `team13-final.zip` (112 MB, gồm `qdrant_storage/` và `data/processed/`).
+
+Tải tại: [Releases v1.0-final](https://github.com/shinohara-tran/BTL-th-y-Hi-u/releases/tag/v1.0-final) hoặc tải thẳng [team13-final.zip](https://github.com/shinohara-tran/BTL-th-y-Hi-u/releases/download/v1.0-final/team13-final.zip). SHA-256: `85b633503e541fb00866fd79a5e54373aa970deca77266f5bfc105463eabcde2`.
+
+Giải nén vào thư mục repo rồi chép `qdrant_storage` vào một Docker volume:
 
 ```powershell
 docker volume create qdrant_vol
